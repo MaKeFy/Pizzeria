@@ -1,5 +1,7 @@
 package org.itat.pizzeria.controller;
 
+import org.itat.pizzeria.model.PizzaOrder;
+import org.itat.pizzeria.service.PizzaOrderService;
 import org.itat.pizzeria.model.UserRegistration;
 import org.itat.pizzeria.service.UserRegistrationService;
 import org.springframework.stereotype.Controller;
@@ -16,14 +18,16 @@ import jakarta.validation.Valid;
 public class HomeController {
 
     private final UserRegistrationService userRegistrationService;
+    private final PizzaOrderService pizzaOrderService;
 
     /**
      * Crea el controlador principal con el servicio de registro requerido.
      *
      * @param userRegistrationService servicio encargado de guardar registros.
      */
-    public HomeController(UserRegistrationService userRegistrationService) {
+    public HomeController(UserRegistrationService userRegistrationService, PizzaOrderService pizzaOrderService) {
         this.userRegistrationService = userRegistrationService;
+        this.pizzaOrderService = pizzaOrderService;
     }
 
     /**
@@ -41,6 +45,10 @@ public class HomeController {
         if (!model.containsAttribute("userRegistration")) {
             model.addAttribute("userRegistration", new UserRegistration());
         }
+        if (!model.containsAttribute("pizzaOrder")) {
+            model.addAttribute("pizzaOrder", new PizzaOrder());
+        }
+        model.addAttribute("orderStats", pizzaOrderService.getStats());
         return "index";
     }
 

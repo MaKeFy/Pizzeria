@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos | Pizzeria ITAT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top border-bottom glass-nav">
+        <div class="container">
+            <a class="navbar-brand brand-title" th:href="@{/}" href="/">Pizzeria ITAT</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}" href="/">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" th:href="@{/pedidos}" href="/pedidos">Pedidos</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/reporte-ventas}" href="/reporte-ventas">Reporte de ventas</a></li>
+                    <li class="nav-item">
+                        <button class="btn btn-theme" id="themeToggle" type="button">Modo oscuro</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section-space orders-section" id="pedidos">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="section-heading">
+                            <h2>Pedidos</h2>
+                        </div>
+                        <p>Solicita tu pizza y el sistema validara automaticamente el cupo maximo de pedidos por hora.</p>
+                        <div class="order-stat-grid">
+                            <div class="order-stat">
+                                <span>Pedidos hoy</span>
+                                <strong id="todayOrdersValue" th:text="${orderStats.todayOrders()}">0</strong>
+                            </div>
+                            <div class="order-stat">
+                                <span>Esta hora</span>
+                                <strong>
+                                    <span id="currentHourOrdersValue" th:text="${orderStats.currentHourOrders()}">0</span>/<span id="hourlyLimitValue" th:text="${orderStats.hourlyLimit()}">10</span>
+                                </strong>
+                            </div>
+                            <div class="order-stat">
+                                <span>Disponibles</span>
+                                <strong id="remainingThisHourValue" th:text="${orderStats.remainingThisHour()}">10</strong>
+                            </div>
+                        </div>
+                        <p class="small mt-3 mb-0">Limite operativo: 10 pedidos activos por hora.</p>
+                        <div class="latest-orders mt-4" th:if="${!orderStats.latestOrders().isEmpty()}">
+                            <h3>Ultimos pedidos</h3>
+                            <ul class="list-unstyled mb-0">
+                                <li th:each="order : ${orderStats.latestOrders()}">
+                                    <span th:text="${order.customerName}">Cliente</span>
+                                    <small>
+                                        <span th:text="${order.pizzaType}">Pizza</span>
+                                        <span th:text="' | ' + ${order.status}"> | STATUS</span>
+                                    </small>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="alert alert-success" th:if="${orderSuccess}" th:text="${orderSuccess}"></div>
+                        <div class="alert alert-danger" th:if="${orderError}" th:text="${orderError}"></div>
+                        <div id="orderLimitNotice" class="alert alert-warning d-none">Limite de pedidos maximos por hora alcanzado.</div>
+                        <form id="orderForm" class="form-panel shadow-lg" th:classappend="${paymentOrder} ? 'd-none' : ''" th:action="@{/pedidos}" th:object="${pizzaOrder}" method="post">
+                            <input type="hidden" th:field="*{id}">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="customerName" class="form-label">Nombre del cliente</label>
+                                    <input id="customerName" type="text" class="form-control" th:field="*{customerName}" placeholder="Ej. Ana Perez">
+                                    <small class="text-danger" th:if="${#fields.hasErrors('customerName')}" th:errors="*{customerName}"></small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Telefono</label>
+                                    <input id="phone" type="text" class="form-control" th:field="*{phone}" placeholder="Ej. 7711234567">
+                                    <small class="text-danger" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></small>
+                                </div>
+                                <div class="col-12">
+                                    <label for="deliveryAddress" class="form-label">Direccion de entrega</label>
+                                    <input id="deliveryAddress" type="text" class="form-control" th:field="*{deliveryAddress}" placeholder="Calle, numero y referencias">
+                                    <small class="text-danger" th:if="${#fields.hasErrors('deliveryAddress')}" th:errors="*{deliveryAddress}"></small>
+                                </div>
+                                <div class="col-md-8">
+                                    <label for="pizzaType" class="form-label">Pizza</label>
+                                    <select id="pizzaType" class="form-select" th:field="*{pizzaType}">
+                                        <option value="">Selecciona una opcion</option>
+                                        <option value="Suprema ITAT">Suprema ITAT</option>
+                                        <option value="Pepperoni clasica">Pepperoni clasica</option>
+                                        <option value="Hawaiana">Hawaiana</option>
+                                        <option value="Vegetariana">Vegetariana</option>
+                                        <option value="Mexicana">Mexicana</option>
+                                    </select>
+                                    <small class="text-danger" th:if="${#fields.hasErrors('pizzaType')}" th:errors="*{pizzaType}"></small>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="quantity" class="form-label">Cantidad</label>
+                                    <input id="quantity" type="number" min="1" max="20" class="form-control" th:field="*{quantity}">
+                                    <small class="text-danger" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></small>
+                                </div>
+                                <div class="col-12">
+                                    <label for="notes" class="form-label">Notas</label>
+                                    <textarea id="notes" class="form-control" rows="3" th:field="*{notes}" placeholder="Sin cebolla, pagar con cambio, etc."></textarea>
+                                    <small class="text-danger" th:if="${#fields.hasErrors('notes')}" th:errors="*{notes}"></small>
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-danger w-100" type="submit">Enviar pedido</button>
+                                </div>
+                            </div>
+                        </form>
+                        <div id="paymentPanel" class="payment-panel shadow-lg" th:if="${paymentOrder}">
+                            <div class="payment-header">
+                                <div>
+                                    <span class="payment-kicker">Pago pendiente</span>
+                                    <h3>Confirma tu orden</h3>
+                                </div>
+                                <strong th:text="'$' + ${paymentTotal} + ' MXN'">$0 MXN</strong>
+                            </div>
+                            <dl class="payment-summary">
+                                <div>
+                                    <dt>Cliente</dt>
+                                    <dd th:text="${paymentOrder.customerName}">Cliente</dd>
+                                </div>
+                                <div>
+                                    <dt>Pizza</dt>
+                                    <dd>
+                                        <span th:text="${paymentOrder.quantity}">1</span>
+                                        x
+                                        <span th:text="${paymentOrder.pizzaType}">Pizza</span>
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt>Entrega</dt>
+                                    <dd th:text="${paymentOrder.deliveryAddress}">Direccion</dd>
+                                </div>
+                            </dl>
+                            <div class="payment-actions">
+                                <form class="payment-form" th:action="@{'/pedidos/' + ${paymentOrder.id} + '/pagar'}" method="post">
+                                    <button class="btn btn-success" type="submit">Realizar pago</button>
+                                </form>
+                                <form th:action="@{'/pedidos/' + ${paymentOrder.id} + '/editar'}" method="post">
+                                    <button class="btn btn-outline-warning" type="submit">Volver a editar</button>
+                                </form>
+                                <form th:action="@{'/pedidos/' + ${paymentOrder.id} + '/cancelar'}" method="post">
+                                    <button class="btn btn-outline-danger" type="submit">Cancelar pedido</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/app.js(v='20260518-3')}"></script>
+</body>
+</html>

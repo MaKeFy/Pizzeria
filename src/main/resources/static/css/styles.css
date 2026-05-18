@@ -13,6 +13,10 @@ body {
     color: #f8f5f0;
 }
 
+.home-page .orders-section {
+    display: none;
+}
+
 [data-bs-theme="light"] body {
     background:
         radial-gradient(circle at top, rgba(241, 181, 59, 0.3), transparent 20%),
@@ -151,6 +155,219 @@ footer {
     background-color: rgba(255, 255, 255, 0.45);
 }
 
+.orders-section {
+    background:
+        linear-gradient(90deg, rgba(185, 55, 42, 0.18), rgba(241, 181, 59, 0.12));
+}
+
+[data-bs-theme="light"] .orders-section {
+    background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.62), rgba(241, 181, 59, 0.18));
+}
+
+.order-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.order-stat {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0.8rem;
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-bs-theme="light"] .order-stat {
+    border-color: rgba(32, 26, 23, 0.08);
+    background-color: rgba(255, 255, 255, 0.72);
+}
+
+.order-stat-wide {
+    grid-column: 1 / -1;
+}
+
+.order-stat span {
+    display: block;
+    font-size: 0.9rem;
+    opacity: 0.78;
+}
+
+.order-stat strong {
+    display: block;
+    font-size: 1.55rem;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.order-stat-wide strong {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.latest-orders h3 {
+    font-size: 1.7rem;
+}
+
+.chart-panel,
+.payment-panel {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 1rem;
+    padding: 1.2rem;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-bs-theme="light"] .chart-panel,
+[data-bs-theme="light"] .payment-panel {
+    border-color: rgba(32, 26, 23, 0.08);
+    background-color: rgba(255, 255, 255, 0.78);
+}
+
+.chart-panel h3,
+.payment-panel h3 {
+    font-size: 1.7rem;
+    margin-bottom: 0.8rem;
+}
+
+.order-chart {
+    display: block;
+    width: 100%;
+    height: 260px;
+    max-height: 280px;
+    border-radius: 0.8rem;
+    background-color: rgba(32, 26, 23, 0.88);
+}
+
+#salesChart {
+    height: 280px;
+}
+
+[data-bs-theme="light"] .order-chart {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.sales-report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.sales-chart-cell {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 0.75rem;
+}
+
+.sales-chart-cell h4 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.sales-report-grid .order-chart {
+    height: 320px;
+    max-height: 320px;
+}
+
+[data-bs-theme="light"] .chart-panel .btn-outline-light {
+    border-color: var(--pizza-red);
+    color: var(--pizza-red);
+}
+
+[data-bs-theme="light"] .chart-panel .btn-outline-light:hover,
+[data-bs-theme="light"] .chart-panel .btn-outline-light:focus {
+    background-color: var(--pizza-red);
+    color: #ffffff;
+}
+
+.latest-orders li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+[data-bs-theme="light"] .latest-orders li {
+    border-bottom-color: rgba(32, 26, 23, 0.1);
+}
+
+.payment-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.payment-header strong {
+    color: var(--pizza-gold);
+    font-size: 1.5rem;
+    white-space: nowrap;
+}
+
+[data-bs-theme="light"] .payment-header strong {
+    color: var(--pizza-red);
+}
+
+.payment-kicker {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.78;
+}
+
+.payment-summary {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0 0 1.2rem;
+}
+
+.payment-summary div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+}
+
+.payment-summary dt {
+    font-weight: 800;
+}
+
+.payment-summary dd {
+    margin: 0;
+}
+
+.payment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.payment-panel {
+    margin-top: 0;
+}
+
+.payment-panel.is-paid {
+    border-color: rgba(25, 135, 84, 0.45);
+    background-color: rgba(25, 135, 84, 0.12);
+}
+
+.payment-status {
+    border-radius: 0.8rem;
+    padding: 0.9rem 1rem;
+    background-color: rgba(25, 135, 84, 0.15);
+    color: #d7ffe9;
+    font-weight: 800;
+}
+
+[data-bs-theme="light"] .payment-status {
+    color: #13653f;
+}
+
 .carousel-image {
     height: 500px;
     object-fit: cover;
@@ -178,7 +395,9 @@ footer {
 }
 
 .form-control,
-.form-control:focus {
+.form-control:focus,
+.form-select,
+.form-select:focus {
     border-radius: 0.9rem;
 }
 
@@ -341,5 +560,23 @@ footer {
     .promo-product-image {
         right: -30%;
         width: 68%;
+    }
+
+    .order-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-header,
+    .payment-actions {
+        display: grid;
+    }
+
+    .payment-summary div {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+    }
+
+    .sales-report-grid {
+        grid-template-columns: 1fr;
     }
 }
