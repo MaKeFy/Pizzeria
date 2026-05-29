@@ -1,10 +1,10 @@
 package org.itat.pizzeria.controller;
 
 import org.itat.pizzeria.model.PizzaOrder;
-import org.itat.pizzeria.service.OrderRequestException;
 import org.itat.pizzeria.service.OrderStats;
 import org.itat.pizzeria.service.PdfReportService;
 import org.itat.pizzeria.service.PizzaOrderService;
+import org.itat.pizzeria.service.PizzaOrderService.OrderRequestException;
 import org.itat.pizzeria.service.SalesReportData;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;

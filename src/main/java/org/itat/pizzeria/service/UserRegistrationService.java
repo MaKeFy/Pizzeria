@@ -3,26 +3,25 @@ package org.itat.pizzeria.service;
 import java.time.LocalDateTime;
 
 import org.itat.pizzeria.model.UserRegistration;
-import org.itat.pizzeria.repository.UserRegistrationRepository;
+import org.springframework.data.mongodb.core.MongoOperations;
 import org.springframework.stereotype.Service;
 
 @Service
 public class UserRegistrationService {
 
-    private final UserRegistrationRepository userRegistrationRepository;
+    private final MongoOperations mongoOperations;
 
     /**
      * Crea el servicio de registro de usuarios con el repositorio requerido.
      *
-     * @param userRegistrationRepository repositorio usado para guardar los registros
-     *                                  de usuarios.
+     * @param mongoOperations operaciones de MongoDB usadas para guardar registros.
      * @exception IllegalArgumentException si el repositorio recibido es nulo.
      */
-    public UserRegistrationService(UserRegistrationRepository userRegistrationRepository) {
-        if (userRegistrationRepository == null) {
-            throw new IllegalArgumentException("El repositorio de registros no puede ser nulo.");
+    public UserRegistrationService(MongoOperations mongoOperations) {
+        if (mongoOperations == null) {
+            throw new IllegalArgumentException("Las operaciones de MongoDB no pueden ser nulas.");
         }
-        this.userRegistrationRepository = userRegistrationRepository;
+        this.mongoOperations = mongoOperations;
     }
 
     /**
@@ -37,6 +36,6 @@ public class UserRegistrationService {
             throw new IllegalArgumentException("El registro de usuario no puede ser nulo.");
         }
         userRegistration.setCreatedAt(LocalDateTime.now());
-        return userRegistrationRepository.save(userRegistration);
+        return mongoOperations.save(userRegistration);
     }
 }

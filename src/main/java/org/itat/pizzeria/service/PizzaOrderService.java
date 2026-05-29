@@ -16,6 +16,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.itat.pizzeria.model.OrderStatus;
 import org.itat.pizzeria.model.PizzaOrder;
 import org.itat.pizzeria.repository.PizzaOrderRepository;
+import org.itat.pizzeria.service.SalesReportData.SalesSlice;
 import org.springframework.stereotype.Service;
 
 import jakarta.annotation.PreDestroy;
@@ -139,10 +140,6 @@ public class PizzaOrderService {
         return getPaidOrdersBetween(today.atStartOfDay(), today.plusDays(1).atStartOfDay());
     }
 
-    public List<PizzaOrder> getConfirmedOrdersBetween(LocalDateTime start, LocalDateTime end) {
-        return pizzaOrderRepository.findByRequestedAtBetweenAndStatus(start, end, OrderStatus.RECIBIDO);
-    }
-
     public List<PizzaOrder> getPaidOrdersBetween(LocalDateTime start, LocalDateTime end) {
         return pizzaOrderRepository.findByPaidAtBetweenAndStatus(start, end, OrderStatus.RECIBIDO);
     }
@@ -237,12 +234,6 @@ public class PizzaOrderService {
         return pizzaOrderRepository.countByRequestedAtBetweenAndStatusIn(hourStart, nextHour, ACTIVE_ORDER_STATUSES);
     }
 
-    private long countConfirmedOrdersForHour(LocalDateTime dateTime) {
-        LocalDateTime hourStart = dateTime.truncatedTo(ChronoUnit.HOURS);
-        LocalDateTime nextHour = hourStart.plusHours(1);
-        return pizzaOrderRepository.countByRequestedAtBetweenAndStatus(hourStart, nextHour, OrderStatus.RECIBIDO);
-    }
-
     private List<SalesSlice> buildSalesByPizza(List<PizzaOrder> orders) {
         Map<String, SalesSliceAccumulator> sales = new LinkedHashMap<>();
         for (PizzaOrder order : orders) {
@@ -287,5 +278,12 @@ public class PizzaOrderService {
     private static class SalesSliceAccumulator {
         private int quantity;
         private int revenue;
+    }
+
+    public static class OrderRequestException extends RuntimeException {
+
+        public OrderRequestException(String message) {
+            super(message);
+        }
     }
 }

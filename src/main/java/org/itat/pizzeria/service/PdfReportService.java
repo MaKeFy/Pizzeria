@@ -58,7 +58,7 @@ public class PdfReportService {
             document.add(new Paragraph("Ventas totales: $" + totalSales + " MXN", BODY_FONT));
             addSpace(document);
 
-            addSection(document, "Graficas Chart.js");
+            addSection(document, "Graficas");
             addChartImage(document, pizzaMixChartImage, "Tipos de pizza vendidos en el dia");
             addChartImage(document, dailyRevenueChartImage, "Ganancias por dia");
 
@@ -186,5 +186,12 @@ public class PdfReportService {
     private byte[] decodeDataUrl(String dataUrl) {
         String base64 = dataUrl.contains(",") ? dataUrl.substring(dataUrl.indexOf(',') + 1) : dataUrl;
         return Base64.getDecoder().decode(base64);
+    }
+
+    private static class PdfGenerationException extends RuntimeException {
+
+        private PdfGenerationException(String message, Throwable cause) {
+            super(message, cause);
+        }
     }
 }

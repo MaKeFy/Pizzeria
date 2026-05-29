@@ -7,4 +7,7 @@ public record SalesReportData(
         List<SalesSlice> dailyRevenue,
         int totalRevenueToday,
         int confirmedOrdersToday) {
+
+    public record SalesSlice(String label, int quantity, int revenue) {
+    }
 }
